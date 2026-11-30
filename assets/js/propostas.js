@@ -167,7 +167,8 @@
       beneficios: ['Programação centralizada em uma única plataforma', 'Mais autonomia para a equipe organizadora', 'Menos erros operacionais durante o evento', 'Melhor experiência para participantes e palestrantes', 'Imagem mais forte para patrocinadores e parceiros', 'Estrutura pronta para as próximas edições'],
       parceiro: true, precoTabela: 'R$ 12.500', preco: 'R$ 8.000',
       escopo: ['Desenvolvimento completo da plataforma', 'Painel administrativo para a equipe', 'Versões em português, inglês e espanhol', 'Integração com Google Agenda', 'Configuração e publicação', 'Servidores, backup e recuperação de dados inclusos'],
-      condicoes: [{ k: 'Entrada', v: '50% na aprovação' }, { k: 'Restante', v: '2x de R$ 2.000 nos meses seguintes' }, { k: 'No cartão', v: 'Até 12x (juros da operadora)' }, { k: 'À vista no Pix', v: '10% de desconto' }],
+      condicoes: [{ k: 'Condição de pagamento', v: 'Somente à vista no Pix' }],
+      proximos: ['Aprovação da proposta', 'Pagamento à vista no Pix', 'Reunião de início do projeto'],
       assinaturaCliente: 'Bio Amazon Summit'
     });
   }
@@ -761,6 +762,8 @@
     if (!rows.some(r => r.cliente === 'Bio Amazon Summit') && !lget(LSEM, false)) { await store.save(null, bas()); lset(LSEM, true); rows = await store.list(); }
     // BAS: de R$ 10.000 para R$ 8.000 (entrada de 50% e o resto em 2x de R$ 2.000)
     for (const r of rows.filter(r => r.cliente === 'Bio Amazon Summit')) { try { const p = await store.get(r.id), d = p.dados; if (d.codigo === 'PCF12112026' && d.preco === 'R$ 10.000') { d.preco = 'R$ 8.000'; (d.condicoes || []).forEach(c => { if (c && c.k === 'Restante' && /R\$ 2\.500/.test(c.v || '')) c.v = '2x de R$ 2.000 nos meses seguintes'; }); await store.save(r.id, d); rows = await store.list(); } } catch (e) {} }
+    // BAS: R$ 8.000 só à vista no Pix (sem entrada, parcelas ou cartão)
+    for (const r of rows.filter(r => r.cliente === 'Bio Amazon Summit')) { try { const p = await store.get(r.id), d = p.dados; if (d.codigo === 'PCF12112026' && d.preco === 'R$ 8.000' && (d.condicoes || []).some(c => c && c.k === 'Entrada')) { d.condicoes = bas().condicoes; d.proximos = (d.proximos || bas().proximos).map(x => x === 'Pagamento da entrada' ? 'Pagamento à vista no Pix' : x); await store.save(r.id, d); } } catch (e) {} }
     for (const r of rows.filter(r => r.cliente === PACTO)) { try { const p = await store.get(r.id), d = p.dados; if (d.codigo === 'PCF23112026' && d.prazo === 'Até 30 dias') { Object.assign(d, { prazo: 'Até 10 dias', cronogramaTitulo: 'No ar em até 10 dias', cronogramaNota: pacto().cronogramaNota, precoTabela: 'R$ 8.600', preco: 'R$ 7.500' }); await store.save(r.id, d); } } catch (e) {} }
     if (!rows.some(r => r.cliente === PACTO) && !lget(LSEM2, false)) { await store.save(null, pacto()); lset(LSEM2, true); rows = await store.list(); }
     // a proposta da LUME que já entrou no banco antes do selo da Black Friday ganha o selo uma vez
