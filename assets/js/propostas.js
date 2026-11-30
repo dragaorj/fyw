@@ -165,9 +165,9 @@
         { t: 'Publicação', periodo: 'Dias 17 a 20', desc: 'Testes, configuração e publicação da plataforma.' }
       ],
       beneficios: ['Programação centralizada em uma única plataforma', 'Mais autonomia para a equipe organizadora', 'Menos erros operacionais durante o evento', 'Melhor experiência para participantes e palestrantes', 'Imagem mais forte para patrocinadores e parceiros', 'Estrutura pronta para as próximas edições'],
-      parceiro: true, precoTabela: 'R$ 12.500', preco: 'R$ 10.000',
+      parceiro: true, precoTabela: 'R$ 12.500', preco: 'R$ 8.000',
       escopo: ['Desenvolvimento completo da plataforma', 'Painel administrativo para a equipe', 'Versões em português, inglês e espanhol', 'Integração com Google Agenda', 'Configuração e publicação', 'Servidores, backup e recuperação de dados inclusos'],
-      condicoes: [{ k: 'Entrada', v: '50% na aprovação' }, { k: 'Restante', v: '2x de R$ 2.500 nos meses seguintes' }, { k: 'No cartão', v: 'Até 12x (juros da operadora)' }, { k: 'À vista no Pix', v: '10% de desconto' }],
+      condicoes: [{ k: 'Entrada', v: '50% na aprovação' }, { k: 'Restante', v: '2x de R$ 2.000 nos meses seguintes' }, { k: 'No cartão', v: 'Até 12x (juros da operadora)' }, { k: 'À vista no Pix', v: '10% de desconto' }],
       assinaturaCliente: 'Bio Amazon Summit'
     });
   }
@@ -451,6 +451,25 @@
     preview.fit = fit;
   }
   addEventListener('resize', () => preview.fit && preview.fit());
+  // No PDF o Chrome guarda cada brilho como uma imagem recortada com transparência, e alguns leitores mostram as bordas
+  // dessas imagens como linhas finas. Aqui os brilhos de cada bloco viram um fundo único e opaco, do tamanho do bloco.
+  function achataBrilhos(raiz) {
+    const blocos = [...new Set([...raiz.querySelectorAll('.gl')].map(g => g.parentElement))];
+    for (const b of blocos) {
+      const R = b.getBoundingClientRect(), k = 2, cv = document.createElement('canvas');
+      cv.width = Math.round(R.width * k); cv.height = Math.round(R.height * k);
+      const x = cv.getContext('2d'); x.fillStyle = getComputedStyle(b).backgroundColor || '#0B0B0B'; x.fillRect(0, 0, cv.width, cv.height);
+      for (const g of b.querySelectorAll(':scope > .gl')) {
+        const r = g.getBoundingClientRect(), c = getComputedStyle(g).getPropertyValue('--c').trim(), m = c.match(/rgba?\(([^)]+)\)/);
+        if (!m) continue; const [cr, cg, cb] = m[1].split(',').map(s => s.trim()), cor = c, zero = 'rgba(' + cr + ',' + cg + ',' + cb + ',0)';
+        x.save(); x.translate((r.left - R.left + r.width / 2) * k, (r.top - R.top + r.height / 2) * k); x.scale(r.width / 2 * k, r.height / 2 * k);
+        const gr = x.createRadialGradient(0, 0, 0, 0, 0, 1); gr.addColorStop(0, cor); gr.addColorStop(.6, cor); gr.addColorStop(1, zero);
+        x.fillStyle = gr; x.fillRect(-1, -1, 2, 2); x.restore();
+      }
+      b.querySelectorAll(':scope > .gl').forEach(g => g.remove());
+      b.style.backgroundImage = 'url(' + cv.toDataURL('image/jpeg', .95) + ')'; b.style.backgroundSize = '100% 100%';
+    }
+  }
   async function pdf(html, nome) {
     const p = $('#print'); p.innerHTML = html;
     // mede com o documento renderizado fora da tela (escondido, a altura sai zerada e o rodapé cai numa 2ª página)
@@ -458,6 +477,7 @@
     await (document.fonts ? document.fonts.ready : Promise.resolve());
     await Promise.all([...p.querySelectorAll('img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
     await new Promise(r => setTimeout(r, 80));
+    achataBrilhos(p);
     const h = Math.ceil(p.firstElementChild.getBoundingClientRect().height) + 2; // 2 px de folga: nunca sobra conteúdo para outra página
     p.style.cssText = '';
     let st = $('#pagesz'); if (!st) { st = document.createElement('style'); st.id = 'pagesz'; document.head.appendChild(st); }
@@ -739,6 +759,8 @@
     try { rows = await store.list(); } catch (e) { c.innerHTML = '<p class="vazio">' + esc(e.message) + '</p>'; return; }
     // a proposta do BAS entra uma vez, de exemplo
     if (!rows.some(r => r.cliente === 'Bio Amazon Summit') && !lget(LSEM, false)) { await store.save(null, bas()); lset(LSEM, true); rows = await store.list(); }
+    // BAS: de R$ 10.000 para R$ 8.000 (entrada de 50% e o resto em 2x de R$ 2.000)
+    for (const r of rows.filter(r => r.cliente === 'Bio Amazon Summit')) { try { const p = await store.get(r.id), d = p.dados; if (d.codigo === 'PCF12112026' && d.preco === 'R$ 10.000') { d.preco = 'R$ 8.000'; (d.condicoes || []).forEach(c => { if (c && c.k === 'Restante' && /R\$ 2\.500/.test(c.v || '')) c.v = '2x de R$ 2.000 nos meses seguintes'; }); await store.save(r.id, d); rows = await store.list(); } } catch (e) {} }
     for (const r of rows.filter(r => r.cliente === PACTO)) { try { const p = await store.get(r.id), d = p.dados; if (d.codigo === 'PCF23112026' && d.prazo === 'Até 30 dias') { Object.assign(d, { prazo: 'Até 10 dias', cronogramaTitulo: 'No ar em até 10 dias', cronogramaNota: pacto().cronogramaNota, precoTabela: 'R$ 8.600', preco: 'R$ 7.500' }); await store.save(r.id, d); } } catch (e) {} }
     if (!rows.some(r => r.cliente === PACTO) && !lget(LSEM2, false)) { await store.save(null, pacto()); lset(LSEM2, true); rows = await store.list(); }
     // a proposta da LUME que já entrou no banco antes do selo da Black Friday ganha o selo uma vez
