@@ -72,8 +72,8 @@
     dispatchEvent(new Event('resize'));
   }
   function sync() { var l = getLang(); if (l !== cur) apply(l); document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === l)); }); }
-  // clicar num idioma grava a escolha e tira ?lang da URL, senão o parâmetro voltaria a mandar
-  document.addEventListener('click', function (e) { var b = e.target.closest('.lang button'); if (!b) return; var l = b.getAttribute('data-lang'); if (l === 'en' || l === 'es' || l === 'pt') { try { localStorage.setItem('fio-lang', l); } catch (x) {} } try { var u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(null, '', u.pathname + u.search + u.hash); } } catch (x) {} setTimeout(sync, 0); });
+  // clicar num idioma grava a escolha e põe ?lang=<idioma> no endereço (link exato por idioma)
+  document.addEventListener('click', function (e) { var b = e.target.closest('.lang button'); if (!b) return; var l = b.getAttribute('data-lang'); if (l === 'en' || l === 'es' || l === 'pt') { try { localStorage.setItem('fio-lang', l); } catch (x) {} } try { var u = new URL(location.href); if ((l === 'en' || l === 'es' || l === 'pt') && u.searchParams.get('lang') !== l) { u.searchParams.set('lang', l); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } } catch (x) {} setTimeout(sync, 0); });
   addEventListener('storage', function (e) { if (e.key === 'fio-lang') sync(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync); else sync();
 })();
