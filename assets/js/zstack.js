@@ -46,7 +46,8 @@
     return c;
   };
   orbs.forEach(function (o, i) {
-    var cell = document.querySelector('.lw-inner[href="projetos/' + LOGOS[i] + '.html"]'), a = cell && cell.querySelector('.lw-mark:not(.is-color)'); if (!a) return;
+    // aceita o link com ou sem ?lang (o lang-url.js pode ter marcado o link antes)
+    var s = 'projetos/' + LOGOS[i] + '.html', cell = document.querySelector('.lw-inner[href="' + s + '"], .lw-inner[href^="' + s + '?"], .lw-inner[href^="/' + s + '"]'), a =cell && cell.querySelector('.lw-mark:not(.is-color)'); if (!a) return;
     var w = document.createElement('span'); w.className = 'zs-lg zs-lg-' + LOGOS[i];
     w.appendChild(cloneMark(a, '-zs' + i));
     // versão colorida (aparece ao passar o mouse); sem versão colorida, a logo pega a cor da marca

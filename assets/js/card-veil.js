@@ -6,9 +6,10 @@
   // película e cor do logo por marca
   var TONE = { 'let-me-be': ['rgba(0,96,84,.82)', '#FFFFFF', 'mono'], 'pacto-global': ['rgba(38,49,78,.84)', '#FFFFFF', 'mono'], lumiere: ['rgba(5,35,70,.84)', '#FFFFFF', 'mono'], 'impacta-mais': ['rgba(17,17,17,.82)', null, 'color'], latimpacto: ['rgba(38,14,62,.86)', '#FFFFFF', 'mono'], cimed: ['rgba(224,170,0,.92)', '#0B0B0B', 'mono'], kyoto: ['rgba(0,28,64,.82)', '#7CBBFF', 'mono'], 'beta-online': ['rgba(74,4,6,.82)', null, 'color'], 'jogo-pela-integridade': ['rgba(6,6,6,.8)', null, 'color'], globalfy: ['rgba(6,176,81,.9)', '#FFFFFF', 'mono'] };
   function logoFor(slug) {
-    var cell = '.lw-inner[href="projetos/' + slug + '.html"] ';
+    // aceita o link com ou sem ?lang (o lang-url.js pode ter marcado o link antes)
+    var hs = 'projetos/' + slug + '.html', cell = document.querySelector('.lw-inner[href="' + hs + '"], .lw-inner[href^="' + hs + '?"], .lw-inner[href^="/' + hs + '"]');
     var tone = TONE[slug] || [];
-    var m = (tone[2] !== 'mono' && document.querySelector(cell + '.lw-mark.is-color')) || document.querySelector(cell + '.lw-mark:not(.is-color)') || document.querySelector(cell + '.lw-mark');
+    var m = cell && ((tone[2] !== 'mono' && cell.querySelector('.lw-mark.is-color')) || cell.querySelector('.lw-mark:not(.is-color)') || cell.querySelector('.lw-mark'));
     if (m) { var s = m.cloneNode(true); s.removeAttribute('role'); s.removeAttribute('aria-label'); s.setAttribute('aria-hidden', 'true'); s.setAttribute('class', 'veil-logo'); if (tone[3] === 'word' && s.querySelector('g')) { s.removeChild(s.querySelector('g')); s.setAttribute('viewBox', '107 0 214 50'); } s.querySelectorAll('[fill="#242424"]').forEach(function (p) { p.setAttribute('fill', '#fff'); }); s.querySelectorAll('[id]').forEach(function (x) { var o = x.id, n = o + '-veil'; x.id = n; s.querySelectorAll('[mask],[clip-path],[fill],[filter]').forEach(function (y) { ['mask', 'clip-path', 'fill', 'filter'].forEach(function (at) { var v = y.getAttribute(at); if (v && v.indexOf('#' + o + ')') > -1) y.setAttribute(at, v.replace('#' + o + ')', '#' + n + ')')); }); }); }); return s; }
     var b = document.createElement('b'); b.className = 'veil-name'; b.textContent = (P[slug] && P[slug].name) || slug; return b;
   }
