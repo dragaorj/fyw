@@ -2,7 +2,9 @@
 /* seletor PT/EN/ES visível no cabeçalho das páginas de projeto */
 
 /* Parede "Marcas que confiam": 9 marcas + chamada = 2 linhas de 5, simétrica */
-@media (min-width: 900px) { .logo-wall { grid-template-columns: repeat(5, 1fr); } }
+@media (min-width: 900px) { .logo-wall { grid-template-columns: repeat(5, 1fr); grid-auto-rows: 1fr; } }
 /* Bolinhas de "Criamos para quem…": Impacta Mais e Mansão Maromba */
 html body .zoom-stack .zs-o:has(.zs-lg-impacta-mais) { --oc: #F7621E; }
 html body .zoom-stack .zs-o:has(.zs-lg-super-mansao-maromba) { --oc: #F705BC; }
+/* Links dentro das respostas da FAQ: sublinhados, para parecer link */
+.faq-a p a:not(.btn) { text-decoration: underline; text-underline-offset: 3px; }
