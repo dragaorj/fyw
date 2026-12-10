@@ -57,7 +57,7 @@ module.exports = async (req, res) => {
   try {
     await insert([row]);
     if (Math.random() < .002) rpc('fa_cleanup').catch(() => {}); // de vez em quando apaga o que passou de 180 dias
-  } catch (x) { return res.status(500).end(); }
+  } catch (x) { console.error('[api/t] falha ao gravar:', String(x && x.message || x).slice(0, 300)); return res.status(500).end(); }
   res.status(204).end();
 };
 module.exports._source = source;
