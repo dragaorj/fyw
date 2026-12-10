@@ -321,6 +321,7 @@
     'Orla de Belém': ['Belém waterfront', 'Costanera de Belém'],
     'Clima · UI/UX &amp; Web': ['Climate · UI/UX &amp; Web', 'Clima · UI/UX y Web'],
     // ---------- Lumière ----------
+    'Sua clínica merece um site assim. Vamos conversar?': ['Want a site like this for your practice?', '¿Quieres un sitio así para tu clínica?'],
     'Odontologia estética · Clínica': ['Cosmetic dentistry · Clinic', 'Odontología estética · Clínica'],
     'Miami, EUA': ['Miami, USA', 'Miami, EE. UU.'],
     'O site de uma clínica de odontologia estética em Miami, com cara de estúdio premium.': ['The website of a cosmetic dentistry clinic in Miami, with the feel of a premium studio.', 'El sitio de una clínica de odontología estética en Miami, con aire de estudio premium.'],
