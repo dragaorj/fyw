@@ -8,10 +8,20 @@ html body .zoom-stack .zs-o:has(.zs-lg-impacta-mais) { --oc: #F7621E; }
 html body .zoom-stack .zs-o:has(.zs-lg-super-mansao-maromba) { --oc: #F705BC; }
 /* Links dentro das respostas da FAQ: sublinhados, para parecer link */
 .faq-a p a:not(.btn) { text-decoration: underline; text-underline-offset: 3px; }
-/* Chamada da parede em telas de 900 a 1220 px: cabe inteira na célula estreita (sem seta, texto do botão em até 2 linhas) */
-@media (min-width: 900px) and (max-width: 1220px) {
+/* Chamada da parede em telas de 900 a 1239 px: cabe inteira na célula estreita (sem seta, texto do botão em até 2 linhas) */
+@media (min-width: 900px) and (max-width: 1239px) {
   .logo-wall .lw-next .lw-cta { padding: 14px !important; }
   .logo-wall .lw-next .lw-cta-txt { min-width: 0; }
   .logo-wall .lw-next .lw-cta-l { height: auto; min-height: 40px; max-width: 100%; padding: 8px 14px; justify-content: center; text-align: center; white-space: normal; line-height: 1.15; font-size: .8125rem !important; }
   .logo-wall .lw-next .lw-cta-l .lw-go { display: none; }
+}
+/* De 1240 a 1499 px: mesmo desenho, com botão compacto, para a chamada não passar da borda da célula */
+@media (min-width: 1240px) and (max-width: 1499px) {
+  .logo-wall .lw-next .lw-cta { padding: 18px !important; }
+  .logo-wall .lw-next .lw-cta-l { max-width: 100%; height: 40px; gap: 8px; padding: 0 5px 0 14px; font-size: .8125rem !important; }
+  .logo-wall .lw-next .lw-cta-l .lw-go { width: 30px; height: 30px; }
+}
+/* Logo do Pacto Global de 900 a 1239 px: mesmo respiro lateral dos vizinhos */
+@media (min-width: 900px) and (max-width: 1239px) {
+  .logo-wall .lw-pg .lw-mark { height: clamp(35px, 3.2vw, 40px) !important; }
 }
