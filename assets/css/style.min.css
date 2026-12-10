@@ -8,3 +8,10 @@ html body .zoom-stack .zs-o:has(.zs-lg-impacta-mais) { --oc: #F7621E; }
 html body .zoom-stack .zs-o:has(.zs-lg-super-mansao-maromba) { --oc: #F705BC; }
 /* Links dentro das respostas da FAQ: sublinhados, para parecer link */
 .faq-a p a:not(.btn) { text-decoration: underline; text-underline-offset: 3px; }
+/* Chamada da parede em telas de 900 a 1220 px: cabe inteira na célula estreita (sem seta, texto do botão em até 2 linhas) */
+@media (min-width: 900px) and (max-width: 1220px) {
+  .logo-wall .lw-next .lw-cta { padding: 14px !important; }
+  .logo-wall .lw-next .lw-cta-txt { min-width: 0; }
+  .logo-wall .lw-next .lw-cta-l { height: auto; min-height: 40px; max-width: 100%; padding: 8px 14px; justify-content: center; text-align: center; white-space: normal; line-height: 1.15; font-size: .8125rem !important; }
+  .logo-wall .lw-next .lw-cta-l .lw-go { display: none; }
+}
