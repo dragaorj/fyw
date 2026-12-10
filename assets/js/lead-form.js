@@ -15,12 +15,12 @@
       svc: ['Branding', 'UI/UX & Web', 'Apps & Sistemas', 'Design System', 'Outro'], send: 'Enviar', sending: 'Enviando…',
       okT: 'Recebemos sua mensagem!', okP: 'Obrigado pelo contato. Em até 48 horas você recebe a nossa resposta.', okB: 'Fechar',
       err: 'Não deu para enviar agora. Tente de novo ou escreva para ', req: 'Preencha nome, e-mail e mensagem.', close: 'Fechar', badEmail: 'Confira o e-mail.', badName: 'Digite seu nome e sobrenome.', badPhone: 'Digite um WhatsApp válido com DDD.', badMsg: 'Conte um pouco mais na mensagem (mínimo 15 caracteres).' },
-    en: { kicker: "Let's talk", alt: 'Prefer e-mail? Write to ', title: 'Tell us about your project', sub: 'We will get in touch within 48 hours.',
+    en: { kicker: "Let's talk", alt: 'Prefer email? Write to ', title: 'Tell us about your project', sub: 'We will get in touch within 48 hours.',
       name: 'Name', phone: 'Phone', email: 'E-mail', need: 'What do you need?', msg: 'Message', msgPh: 'Tell us more about your project.',
       svc: ['Branding', 'UI/UX & Web', 'Apps & Systems', 'Design System', 'Other'], send: 'Send', sending: 'Sending…',
       okT: 'Message received!', okP: 'Thanks for reaching out. You will hear from us within 48 hours.', okB: 'Close',
       err: 'Could not send right now. Try again or write to ', req: 'Please fill in name, e-mail and message.', close: 'Close', badEmail: 'Please check the e-mail.', badName: 'Please enter your first and last name.', badPhone: 'Please enter a valid phone number.', badMsg: 'Tell us a bit more in the message (at least 15 characters).' },
-    es: { kicker: 'Hablemos', alt: '¿Prefieres e-mail? Escribe a ', title: 'Cuéntanos sobre tu proyecto', sub: 'Te contactamos en hasta 48 horas.',
+    es: { kicker: 'Hablemos', alt: '¿Prefieres correo? Escríbenos a ', title: 'Cuéntanos sobre tu proyecto', sub: 'Te contactamos en hasta 48 horas.',
       name: 'Nombre', phone: 'WhatsApp', email: 'E-mail', need: '¿Qué necesitas?', msg: 'Mensaje', msgPh: 'Cuéntanos más sobre tu proyecto.',
       svc: ['Branding', 'UI/UX y Web', 'Apps y Sistemas', 'Design System', 'Otro'], send: 'Enviar', sending: 'Enviando…',
       okT: '¡Recibimos tu mensaje!', okP: 'Gracias por escribir. En hasta 48 horas recibirás nuestra respuesta.', okB: 'Cerrar',
@@ -47,27 +47,27 @@
     '.lf-bg{position:absolute;inset:0;background:rgba(11,11,11,.42);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2)}' +
     '.lf-box{position:relative;width:min(560px,100%);max-height:calc(100svh - 40px);overflow-y:auto;scrollbar-width:none;border-radius:28px;padding:clamp(24px,3.4vw,40px);' +
       'background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(238,237,233,.78));-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);' +
-      'border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 40px 90px -40px rgba(0,0,0,.55);color:#0B0B0B;font-family:inherit;' +
+      'border:1px solid rgba(255,255,255,.7);color:#0B0B0B;font-family:inherit;' +
       'transform:translateY(18px) scale(.98);transition:transform .45s cubic-bezier(.16,1,.3,1)}' +
     '.lf-box::-webkit-scrollbar{display:none}' +
     '.lf.is-open .lf-box{transform:none}' +
-    '[data-theme="dark"] .lf-box{background:linear-gradient(160deg,rgba(28,28,26,.9),rgba(16,16,15,.86));border-color:rgba(255,255,255,.12);color:#EEEDE9;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 40px 90px -40px rgba(0,0,0,.9)}' +
+    '[data-theme="dark"] .lf-box{background:linear-gradient(160deg,rgba(28,28,26,.9),rgba(16,16,15,.86));border-color:rgba(255,255,255,.12);color:#EEEDE9;}' +
     '.lf-x{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(11,11,11,.14);background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;transition:background .25s,transform .4s cubic-bezier(.16,1,.3,1)}' +
     '.lf-x:hover{background:rgba(11,11,11,.06);transform:rotate(90deg)}[data-theme="dark"] .lf-x{border-color:rgba(255,255,255,.18)}' +
     '.lf-x svg{width:16px;height:16px}' +
     '.lf-k{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.7}' +
-    '.lf-k i{width:8px;height:8px;border-radius:50%;background:var(--lf-acc,#FF6A2B);box-shadow:0 0 0 4px color-mix(in srgb,var(--lf-acc,#FF6A2B) 22%,transparent)}' +
+    '.lf-k i{width:8px;height:8px;border-radius:50%;background:var(--lf-acc,#FF6A2B);}' +
     '.lf h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.05;letter-spacing:-.03em;font-weight:500;margin:12px 44px 8px 0}' +
     '.lf-sub{font-size:.95rem;opacity:.7;margin:0 0 22px}' +
     '.lf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}' +
     '.lf-f{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}' +
     '.lf-f label,.lf-need{font-size:.78rem;font-weight:600;opacity:.75}' +
-    '.lf-f input,.lf-f textarea{font:inherit;font-size:1rem;color:inherit;background:rgba(255,255,255,.65);border:1px solid rgba(11,11,11,.14);border-radius:14px;padding:13px 15px;outline:none;transition:border-color .25s,box-shadow .25s,background .25s;width:100%;-webkit-appearance:none;appearance:none}' +
+    '.lf-f input,.lf-f textarea{font:inherit;font-size:1rem;color:inherit;background:rgba(255,255,255,.65);border:1px solid rgba(11,11,11,.14);border-radius:14px;padding:13px 15px;outline:none;transition:border-color .25s,background .25s;width:100%;-webkit-appearance:none;appearance:none}' +
     '[data-theme="dark"] .lf-f input,[data-theme="dark"] .lf-f textarea{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}' +
-    '.lf-f input:focus,.lf-f textarea:focus,.lf-f input:focus-visible,.lf-f textarea:focus-visible{outline:none !important;border-color:var(--lf-acc,#FF6A2B) !important;box-shadow:0 0 0 4px color-mix(in srgb,var(--lf-acc,#FF6A2B) 22%,transparent)}' +
+    '.lf-f input:focus,.lf-f textarea:focus,.lf-f input:focus-visible,.lf-f textarea:focus-visible{outline:none !important;border-color:var(--lf-acc,#FF6A2B) !important;}' +
     '[data-theme="dark"] .lf-f input:focus,[data-theme="dark"] .lf-f textarea:focus{border-color:var(--lf-acc,#FF6A2B)}' +
     '.lf-f textarea{resize:none;min-height:110px;line-height:1.5}' +
-    '.lf-f.is-bad input,.lf-f.is-bad textarea{border-color:#E5484D;box-shadow:0 0 0 4px rgba(229,72,77,.15)}' +
+    '.lf-f.is-bad input,.lf-f.is-bad textarea{border-color:#E5484D;}' +
     '.lf-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}' +
     '.lf-chip{position:relative}.lf-chip input{position:absolute;opacity:0;pointer-events:none}' +
     '.lf-chip span{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(11,11,11,.16);font-size:.9rem;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,border-color .25s,transform .25s}' +
@@ -75,10 +75,10 @@
     '.lf-chip span:hover{transform:translateY(-1px)}' +
     '.lf-chip input:checked+span{background:var(--lf-acc,#FF6A2B);color:#fff;border-color:var(--lf-acc,#FF6A2B)}' +
     
-    '.lf-chip input:focus-visible+span{box-shadow:0 0 0 3px color-mix(in srgb,var(--lf-acc,#FF6A2B) 35%,transparent)}' +
+    '.lf-chip input:focus-visible+span{outline:2px solid var(--lf-acc,#FF6A2B);outline-offset:3px}' +
     '.lf .lf-send{width:100%;justify-content:space-between;margin-top:6px}' +
     '.lf-send[disabled]{pointer-events:none}.lf-send{position:relative;overflow:hidden;isolation:isolate}' +
-    '.lf-bar{position:absolute;left:0;top:0;bottom:0;width:0;z-index:-1;border-radius:99px;pointer-events:none;opacity:0;overflow:hidden;background:linear-gradient(90deg,color-mix(in srgb,var(--lf-acc,#FF6A2B) 55%,#0B0B0B),var(--lf-acc,#FF6A2B));box-shadow:0 0 28px -2px var(--lf-acc,#FF6A2B)}' +
+    '.lf-bar{position:absolute;left:0;top:0;bottom:0;width:0;z-index:-1;border-radius:99px;pointer-events:none;opacity:0;overflow:hidden;background:linear-gradient(90deg,color-mix(in srgb,var(--lf-acc,#FF6A2B) 55%,#0B0B0B),var(--lf-acc,#FF6A2B));}' +
     '.lf-bar::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);background-size:220% 100%;animation:lfShine 1.15s linear infinite}' +
     '@keyframes lfShine{from{background-position:120% 0}to{background-position:-100% 0}}@keyframes lfStripe{from{background-position:0 0}to{background-position:-28px 0}}' +
     '.lf-send.is-loading .lf-bar{opacity:1;width:86%;transition:width 2.6s cubic-bezier(.22,.8,.3,1),opacity .25s}' +
@@ -92,7 +92,7 @@
     '.lf-msg{font-size:.85rem;margin-top:12px;min-height:1.2em;color:#C2373C}' +
     '.lf-alt{font-size:.82rem;opacity:.7;margin:14px 0 0;text-align:center}.lf-alt a{color:inherit;text-decoration:underline}' +
     '.lf-ok{display:none;text-align:center;padding:30px 4px 6px}.lf.is-sent .lf-ok{display:block}.lf.is-sent form,.lf.is-sent .lf-head{display:none}' +
-    '.lf-ok b{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:var(--lf-acc,#FF6A2B);color:#fff;box-shadow:0 14px 30px -10px var(--lf-acc,#FF6A2B)}' +
+    '.lf-ok b{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:var(--lf-acc,#FF6A2B);color:#fff;}' +
     '.lf-ok b svg{width:28px;height:28px}.lf-ok h2{margin:0 0 8px}.lf-ok p{opacity:.75;margin:0 auto 26px;max-width:32ch}' +
     '.lf.is-sent .lf-ok b{position:relative;animation:lfPop .7s cubic-bezier(.34,1.56,.64,1) both}.lf.is-sent .lf-ok b::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--lf-acc,#FF6A2B);animation:lfRing 1.4s .25s ease-out both}' +
     '.lf.is-sent .lf-ok b path{stroke-dasharray:24;stroke-dashoffset:24;animation:lfDraw .5s .35s ease forwards}' +

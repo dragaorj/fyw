@@ -567,7 +567,7 @@ window.__fywTagBg = function (hex) { var m = /^#?([0-9a-f]{6})$/i.exec(hex || ''
       /* --- Números --- */
       $$('[data-count]').forEach(el => {
         const o = { v: 0 };
-        gsap.to(o, { v: +el.dataset.count, duration: 2, ease: 'power3.out',
+        el.textContent = 0; gsap.to(o, { v: +el.dataset.count, duration: 2, ease: 'power3.out',
           scrollTrigger: { trigger: el, start: 'top 90%' },
           onUpdate: () => { el.textContent = Math.round(o.v); } });
       });
