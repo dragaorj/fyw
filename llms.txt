@@ -31,7 +31,7 @@ Empresas de qualquer nicho que precisam de um site que explique o que fazem, mos
 - [BGold Joalheria](https://fyw.com.br/projetos/bgold.html): site de uma joalheria de alianças feitas à mão, com um filme que acompanha a rolagem, do desenho à joia.
 - [Super + Mansão Maromba](https://fyw.com.br/projetos/super-mansao-maromba.html): rótulos e branding de uma edição especial da linha Super, da Cimed, criados para o concurso da collab com a Mansão Maromba.
 - [Globalfy](https://fyw.com.br/projetos/globalfy.html): site de uma fintech que abre e mantém empresas nos EUA para empreendedores de qualquer país.
-- [Lumière](https://fyw.com.br/projetos/lumiere.html): clínica de odontologia estética em Miami.
+- [Lumière](https://fyw.com.br/projetos/lumiere.html): projeto de exemplo da Fyw, site para clínica de odontologia estética.
 - [Latimpacto](https://fyw.com.br/projetos/latimpacto.html): site da Impact Minds, em três idiomas.
 - [Impacta Mais](https://fyw.com.br/projetos/impacta-mais.html): site e agenda de um fórum de economia de impacto no Brasil.
 - [Pacto Global da ONU – Rede Brasil](https://fyw.com.br/projetos/pacto-global.html): site para a COP30, em Belém.
@@ -41,7 +41,6 @@ Empresas de qualquer nicho que precisam de um site que explique o que fazem, mos
 - [Beta Online](https://fyw.com.br/projetos/beta-online.html): design system e site novo para uma escola de Perícia Judicial.
 - [Jogo pela Integridade (São Paulo FC)](https://fyw.com.br/projetos/jogo-pela-integridade.html): site oficial do jogo.
 - [Todos os projetos](https://fyw.com.br/projetos.html)
-- [Black Friday Fyw](https://fyw.com.br/black-friday.html): em novembro, todos os projetos fechados com a Fyw têm 20% de desconto.
 
 ## English summary
 

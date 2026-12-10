@@ -9,11 +9,11 @@
   var stage = sec.querySelector('.zs-stage'), title = sec.querySelector('.zoom-intro-title:not(.zs-outro)'), outro = sec.querySelector('.zs-outro'), fill = sec.querySelector('.zi-fill');
   var cosmos = sec.querySelector('.zs-cosmos'), orbs = [].slice.call(sec.querySelectorAll('.zs-o')), word = sec.querySelector('.zs-say-w');
   var lang = function () { var l = (document.documentElement.lang || 'pt').slice(0, 2); return l === 'en' || l === 'es' ? l : 'pt'; };
-  // tipos de cliente reais da Fyw (Lumière, SPFC, Latimpacto/Impacta, Kyoto, Beta, Cimed, Pacto Global)
+  // tipos de cliente reais da Fyw, na ordem das bolinhas (Impacta Mais, SPFC, Latimpacto, Kyoto, Beta, Cimed, Pacto Global, Globalfy)
   var WORDS = {
-    pt: ['cuida de sorrisos.', 'move torcidas.', 'reúne multidões.', 'leva sabor à mesa.', 'ensina profissões.', 'cuida da saúde.', 'cuida do planeta.', 'cuida da sua empresa.', /* OCULTO let-me-be: 'empodera a beleza.', */ 'leva comida até você.'],
-    en: ['cares for smiles.', 'moves crowds of fans.', 'brings people together.', 'brings flavor to the table.', 'teaches careers.', 'takes care of health.', 'takes care of the planet.', 'takes care of your company.', /* OCULTO let-me-be: 'empowers beauty.', */ 'brings food to your door.'],
-    es: ['cuida sonrisas.', 'mueve hinchadas.', 'reúne multitudes.', 'lleva sabor a la mesa.', 'enseña profesiones.', 'cuida la salud.', 'cuida el planeta.', 'cuida tu empresa.', /* OCULTO let-me-be: 'empodera la belleza.', */ 'lleva comida hasta ti.']
+    pt: ['investe em impacto.', 'move torcidas.', 'reúne multidões.', 'leva sabor à mesa.', 'ensina profissões.', 'cuida da saúde.', 'cuida do planeta.', 'cuida da sua empresa.' /* OCULTO let-me-be: , 'empodera a beleza.' */],
+    en: ['invests in impact.', 'moves crowds of fans.', 'brings people together.', 'brings flavor to the table.', 'teaches careers.', 'takes care of health.', 'takes care of the planet.', 'takes care of your company.' /* OCULTO let-me-be: , 'empowers beauty.' */],
+    es: ['invierte en impacto.', 'mueve hinchadas.', 'reúne multitudes.', 'lleva sabor a la mesa.', 'enseña profesiones.', 'cuida la salud.', 'cuida el planeta.', 'cuida tu empresa.' /* OCULTO let-me-be: , 'empodera la belleza.' */]
   };
   var dotPoint = function (el) {
     var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null; while ((n = w.nextNode())) if (n.data.trim()) last = n;
@@ -32,7 +32,7 @@
   // giro contínuo e uniforme: as bolinhas não param na frente, só passam (a logo vai aparecendo conforme chegam)
   var autoPos = function (x) { return x; };
   // logo branca de cada cliente na frente da foto (copiada do mural de clientes), sobre uma película escura
-  var LOGOS = ['lumiere', 'jogo-pela-integridade', 'latimpacto', 'kyoto', 'beta-online', 'cimed', 'pacto-global', 'globalfy', /* OCULTO let-me-be: 'let-me-be', */ 'ifood'];
+  var LOGOS = ['impacta-mais', 'jogo-pela-integridade', 'latimpacto', 'kyoto', 'beta-online', 'cimed', 'pacto-global', 'globalfy' /* OCULTO let-me-be: , 'let-me-be' */];
   // cópia da logo com ids únicos (máscaras/gradientes), senão a logo original e a cópia brigam
   var cloneMark = function (a, suf) {
     var c = a.cloneNode(true); c.removeAttribute('role'); c.setAttribute('aria-hidden', 'true');
@@ -77,7 +77,7 @@
     o.addEventListener('pointerleave', function () { orbHover = false; o.classList.remove('is-hov'); });
   });
   // uma foto por frase, na mesma ordem das frases; a foto da frase atual vem para a frente (embaixo da frase)
-  var seeds = orbs.map(function (o, i) { return { a: i / N * Math.PI * 2, r: 1, h: 0, s: .92 + (i % 3) * .05 }; });
+  var seeds = orbs.map(function (o, i) { return { a: i / N * Math.PI * 2, r: 1, h: 0, s: .97 }; });
   // centro do ponto final da palavra grande (em relação ao centro da tela)
   var DP = { x: 0, y: 0, s: .12 };
   var measureDot = function () { var el = word, t = el.firstChild; if (!t || !t.data) return; var j = t.data.lastIndexOf('.'); if (j < 0) return; var r = document.createRange(); r.setStart(t, j); r.setEnd(t, j + 1); var b = r.getBoundingClientRect(), o = sec.querySelector('.zs-orbit').getBoundingClientRect(); DP.x = b.left + b.width / 2 - o.left; DP.y = b.top + b.height * .78 - o.top; DP.s = Math.max(.05, b.width * .55 / (innerWidth < 600 ? 84 : Math.min(200, innerWidth * (innerWidth < innerHeight ? .15 : .11)))); };

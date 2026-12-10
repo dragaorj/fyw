@@ -5400,7 +5400,7 @@ html body .logo-wall .lw-cell:hover .lw-logo, html body .logo-wall .lw-cell:focu
 .zs-say { position: relative; z-index: 2; display: grid; justify-items: center; gap: .1em; text-align: center; color: var(--bg); padding: 0 20px; }
 .zs-say-k { font-size: clamp(1.4rem, 3.2vw, 3.2rem); letter-spacing: -.03em; font-weight: 400; opacity: .7; line-height: 1.05; }
 .zs-say-w { display: block; font-size: clamp(2.4rem, 6.6vw, 7.4rem); line-height: 1; letter-spacing: -.05em; font-weight: 500; white-space: nowrap; }
-@media (max-width: 599px) { .zs-say-k { font-size: 1.25rem; } .zs-say-w { font-size: 9.6vw; } }
+@media (max-width: 599px) { .zs-say-k { font-size: 1.25rem; } .zs-say-w { font-size: 9vw; } }
 .zs-say { z-index: 6 !important; }
 .zs-say-w, .zs-say-k { text-shadow: none !important; }
 .zs-o, .zs-o:nth-child(3n), .zs-o:nth-child(4n) { aspect-ratio: 4 / 5 !important; }
@@ -6561,3 +6561,9 @@ html.bf-on { --bfh: 48px; }
 /* escondida no topo (desce para fora da tela) e sobe quando a pessoa rola */
 .bf-strip.is-fixed { transition: transform .45s cubic-bezier(.2,.8,.2,1); }
 .bf-strip.is-fixed.is-away { transform: translateY(110%); }
+
+/* Parede "Marcas que confiam": 9 marcas + chamada = 2 linhas de 5, simétrica */
+@media (min-width: 900px) { .logo-wall { grid-template-columns: repeat(5, 1fr); } }
+/* Bolinhas de "Criamos para quem…": Impacta Mais e Mansão Maromba */
+html body .zoom-stack .zs-o:has(.zs-lg-impacta-mais) { --oc: #F7621E; }
+html body .zoom-stack .zs-o:has(.zs-lg-super-mansao-maromba) { --oc: #F705BC; }

@@ -12,17 +12,17 @@
   var T = {
     pt: { kicker: 'Vamos conversar', alt: 'Prefere e-mail? Escreva para ', title: 'Conte sobre o seu projeto', sub: 'Entramos em contato em até 48 horas.',
       name: 'Nome', phone: 'WhatsApp', email: 'E-mail', need: 'Do que você precisa?', msg: 'Mensagem', msgPh: 'Conte mais sobre o seu projeto.',
-      svc: ['Branding', 'UI/UX & Web', 'Apps & Sistemas', 'Design System', 'Outro'], send: 'Enviar', sending: 'Enviando…',
+      svc: ['Site para clínica ou consultório', 'Landing page', 'Site para empresa', 'Branding', 'Apps & Sistemas', 'Design System', 'Outro'], send: 'Enviar', sending: 'Enviando…',
       okT: 'Recebemos sua mensagem!', okP: 'Obrigado pelo contato. Em até 48 horas você recebe a nossa resposta.', okB: 'Fechar',
       err: 'Não deu para enviar agora. Tente de novo ou escreva para ', req: 'Preencha nome, e-mail e mensagem.', close: 'Fechar', badEmail: 'Confira o e-mail.', badName: 'Digite seu nome e sobrenome.', badPhone: 'Digite um WhatsApp válido com DDD.', badMsg: 'Conte um pouco mais na mensagem (mínimo 15 caracteres).' },
     en: { kicker: "Let's talk", alt: 'Prefer email? Write to ', title: 'Tell us about your project', sub: 'We will get in touch within 48 hours.',
       name: 'Name', phone: 'Phone', email: 'E-mail', need: 'What do you need?', msg: 'Message', msgPh: 'Tell us more about your project.',
-      svc: ['Branding', 'UI/UX & Web', 'Apps & Systems', 'Design System', 'Other'], send: 'Send', sending: 'Sending…',
+      svc: ['Website for a clinic or practice', 'Landing page', 'Business website', 'Branding', 'Apps & Systems', 'Design System', 'Other'], send: 'Send', sending: 'Sending…',
       okT: 'Message received!', okP: 'Thanks for reaching out. You will hear from us within 48 hours.', okB: 'Close',
       err: 'Could not send right now. Try again or write to ', req: 'Please fill in name, e-mail and message.', close: 'Close', badEmail: 'Please check the e-mail.', badName: 'Please enter your first and last name.', badPhone: 'Please enter a valid phone number.', badMsg: 'Tell us a bit more in the message (at least 15 characters).' },
     es: { kicker: 'Hablemos', alt: '¿Prefieres correo? Escríbenos a ', title: 'Cuéntanos sobre tu proyecto', sub: 'Te contactamos en hasta 48 horas.',
       name: 'Nombre', phone: 'WhatsApp', email: 'E-mail', need: '¿Qué necesitas?', msg: 'Mensaje', msgPh: 'Cuéntanos más sobre tu proyecto.',
-      svc: ['Branding', 'UI/UX y Web', 'Apps y Sistemas', 'Design System', 'Otro'], send: 'Enviar', sending: 'Enviando…',
+      svc: ['Sitio para clínica o consultorio', 'Landing page', 'Sitio para empresa', 'Branding', 'Apps y Sistemas', 'Design System', 'Otro'], send: 'Enviar', sending: 'Enviando…',
       okT: '¡Recibimos tu mensaje!', okP: 'Gracias por escribir. En hasta 48 horas recibirás nuestra respuesta.', okB: 'Cerrar',
       err: 'No se pudo enviar ahora. Inténtalo de nuevo o escribe a ', req: 'Completa nombre, e-mail y mensaje.', close: 'Cerrar', badEmail: 'Revisa el e-mail.', badName: 'Escribe tu nombre y apellido.', badPhone: 'Escribe un WhatsApp válido.', badMsg: 'Cuéntanos un poco más en el mensaje (mínimo 15 caracteres).' }
   };
