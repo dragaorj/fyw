@@ -328,7 +328,7 @@ window.__fywTagBg = function (hex) { var m = /^#?([0-9a-f]{6})$/i.exec(hex || ''
         const rows = rowsAll.filter(r => !r.hidden);
         // cada card vai para a linha do MESMO projeto (a foto que passa na linha é sempre a do projeto certo);
         // projeto sem card cai no esquema antigo por posição
-        const slugOf = r => (r.getAttribute('href') || '').split('/').pop().replace('.html', '');
+        const slugOf = r => (r.getAttribute('href') || '').split(/[?#]/)[0].split('/').pop().replace('.html', '');
         const rowBySlug = {}; rows.forEach((r, k) => { rowBySlug[slugOf(r)] = k; });
         const firstMapped = rows.length >= n ? 0 : Math.max(0, Math.round(mid) - Math.floor(rows.length / 2));
         const allMatch = rows.every(r => fCards.some(c => c.dataset.project === slugOf(r)));
@@ -353,6 +353,15 @@ window.__fywTagBg = function (hex) { var m = /^#?([0-9a-f]{6})$/i.exec(hex || ''
         let capture = null, namesOn = false, workOn = false;
         // p: 0..0.25 junta na pilha | depois cada card (na ordem das linhas) desce e atravessa sua linha
         const GATHER = 0.25, STEP = 0.1;
+        // desenha o card gravando só o que mudou (regravar tudo a cada quadro obrigava o navegador a recalcular a página inteira)
+        const put = (el, st, p) => {
+          const c = st.c || (st.c = {}), s = el.style, set = (k, v) => { if (c[k] === v) return; c[k] = v; if (k === '--fr') s.setProperty(k, v); else s[k] = v; };
+          st.rot = p.rotation;
+          set('transform', 'translate(' + p.x.toFixed(2) + 'px, ' + p.y.toFixed(2) + 'px) rotate(' + p.rotation.toFixed(3) + 'deg)');
+          set('width', p.width.toFixed(2) + 'px'); set('height', p.height.toFixed(2) + 'px');
+          set('opacity', String(+p.autoAlpha.toFixed(4))); set('visibility', p.autoAlpha > 0 ? 'inherit' : 'hidden');
+          set('--fr', p['--fr']); set('zIndex', String(p.zIndex));
+        };
         const render = () => {
           if (!G) measure();
           fCards.forEach((el, i) => {
@@ -394,7 +403,7 @@ window.__fywTagBg = function (hex) { var m = /^#?([0-9a-f]{6})$/i.exec(hex || ''
             const z = A.p > 0.02 ? (k < 0 ? 1 : 100 - k) : (mob ? 50 - Math.round(Math.abs(off) / SPX() * 10) : baseZ[i]);
             const props = { x: cx - w / 2, y: cy - hgt / 2, width: w, height: hgt, rotation: rot, autoAlpha: op, '--fr': rad + 'px', zIndex: z };
             if (capture) { capture[i] = props; return; }
-            gsap.set(el, props);
+            put(el, st, props);
             el.classList.toggle('is-live', A.p < 0.01);
             const tag = el.querySelector('.hf-tag.is-rest'); if (tag) { let tc = 1; if (mob) { const c = clamp01(1 - Math.abs(off) / (SPX() * 0.62)); tc = c * c * (3 - 2 * c); } tag.style.opacity = String(clamp01(1 - A.p / 0.12) * (st.tag ?? 1) * tc); }
           });
@@ -412,7 +421,7 @@ window.__fywTagBg = function (hex) { var m = /^#?([0-9a-f]{6})$/i.exec(hex || ''
           gsap.from('.hf-tag', { scale: 0, duration: 0.7, ease: 'back.out(2.2)', stagger: 0.14, delay: 3.1 });
         } else { S.forEach((st, i) => Object.assign(st, { x: FL[i].x, y: FL[i].y, r: FL[i].r })); H.loop = true; }
         const baseZ = fCards.map((el, i) => mob ? 50 - Math.round(Math.abs(i - mid) * 10) : (el.querySelector('.hf-tag') ? 40 + i : i + 1));
-        fCards.forEach((el, i) => { el.style.zIndex = baseZ[i]; });
+        fCards.forEach((el, i) => { el.style.zIndex = baseZ[i]; if (S[i].c) S[i].c.zIndex = String(baseZ[i]); });
         // etiqueta nunca fica atrás de outro card: se o vizinho da esquerda está na frente, ela vai para o canto direito
         fCards.forEach((el, i) => { const tag = el.querySelector('.hf-tag'); if (!tag) return;
           if (mob) tag.classList.add('is-rest');
@@ -432,7 +441,7 @@ window.__fywTagBg = function (hex) { var m = /^#?([0-9a-f]{6})$/i.exec(hex || ''
           const follow = e => {
             const tr = tag.getBoundingClientRect();
             const dx = (e.clientX + 10) - tr.left, dy = (e.clientY - tr.height - 12) - tr.top;
-            const th = (gsap.getProperty(card, 'rotation') || 0) * Math.PI / 180, c = Math.cos(th), s = Math.sin(th);
+            const th = (S[fCards.indexOf(card)].rot || 0) * Math.PI / 180, c = Math.cos(th), s = Math.sin(th);
             gsap.to(o, { x: o.x + dx * c + dy * s, y: o.y - dx * s + dy * c, r: 0, s: 1.06, duration: 0.3, ease: 'power3.out', overwrite: 'auto', onUpdate: apply });
           };
           card.addEventListener('mouseenter', follow);
@@ -1151,7 +1160,7 @@ window.__fywTagBg = function (hex) { var m = /^#?([0-9a-f]{6})$/i.exec(hex || ''
     const ci = sh.findIndex(c => c.hasAttribute('data-center')); if (ci > -1) { const m = Math.floor(sh.length / 2); [sh[ci], sh[m]] = [sh[m], sh[ci]]; }
     sh.forEach((c, i) => { fan.insertBefore(c, cards[7]); c.setAttribute('style', poses[i]); });
     [sh[0], sh[2], sh[4]].forEach((c, i) => { if (tags[i]) c.appendChild(tags[i]); });
-    const bySlug = {}; $$('.work-row', list).forEach(r => { bySlug[(r.getAttribute('href') || '').split('/').pop().replace('.html', '')] = r; });
+    const bySlug = {}; $$('.work-row', list).forEach(r => { bySlug[(r.getAttribute('href') || '').split(/[?#]/)[0].split('/').pop().replace('.html', '')] = r; });
     sh.forEach(c => { const r = bySlug[c.dataset.project]; if (r) list.appendChild(r); });
     $$('.work-row', list).forEach((r, i) => { const n = $('.wr-n', r); if (n) n.textContent = '/0' + (i + 1); });
   })();
@@ -1215,7 +1224,14 @@ window.__fywTagBg = function (hex) { var m = /^#?([0-9a-f]{6})$/i.exec(hex || ''
           const lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
           return /swiftshader|llvmpipe|software|basic render|mesa offscreen/i.test(r);
         } catch (e) { return true; } })();
-        if (softGL) { softSky(); return; }
+        if (softGL) {
+          const evs = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'wheel', 'keydown']; let on0 = false;
+          const go = () => { if (on0) return; on0 = true; evs.forEach(ev => removeEventListener(ev, go)); softSky(); };
+          evs.forEach(ev => addEventListener(ev, go, { passive: true }));
+          const wait = () => setTimeout(go, 4500);
+          if (document.readyState === 'complete') wait(); else addEventListener('load', wait, { once: true });
+          return;
+        }
         // nuvens leves (sem 3D): desenhadas pelo processador numa tela pequena (~200 px de largura) e ampliadas pelo navegador.
         // Mesmo céu, mesmas cores e mar de nuvens em perspectiva vindo na direção de quem vê, por ~1–2 ms por quadro
         function softSky() {

@@ -455,6 +455,8 @@
     tl.eventCallback('onUpdate', function () { syncTypers(); if (TOUR.f) TOUR.f(tl.time()); syncOutro(tl.time()); });
     // depois de recalcular (resize, fontes), redesenha a cena no ponto atual da rolagem
     ScrollTrigger.addEventListener('refresh', function () { var pr = tl.progress(); tl.progress(0, true).progress(pr); syncTypers(); });
+    var introAt = 0;
+    setTimeout(function () { // numa tarefa separada, para não travar a abertura
     // ---- aviso "Role a página" + no celular a seção toca sozinha (para se a pessoa tocar na tela) ----
     var hint = sec.querySelector('.zs-scroll'), ST = tl.scrollTrigger;
     // ---- a apresentação inteira toca sozinha (celular, tablet e computador) até a frase final ----
@@ -487,7 +489,7 @@
       auto = requestAnimationFrame(step);
     };
     // frase de abertura: digitada quando a pessoa chega; a apresentação segue sozinha logo depois
-    var introAt = 0;
+
     var startIntro = function () { if (TI.typing || TI.done()) return; TI.type(function () { TI.caret = true; TI.render(); introAt = performance.now(); }); };
     var introReady = function () { return TI.done() && performance.now() - introAt > 900; };
     // a pessoa mexeu (clicou, rolou, tocou) dentro da apresentação: aparece o aviso para continuar rolando
@@ -541,6 +543,7 @@
     var lastW = innerWidth;
     addEventListener('resize', function () { if (innerWidth === lastW && matchMedia('(pointer: coarse)').matches) return; lastW = innerWidth; clearTimeout(window.__zsR); window.__zsR = setTimeout(function () { ScrollTrigger.refresh(); }, 200); });
     new MutationObserver(function () { curW = -1; word.textContent = WORDS[lang()][0]; ScrollTrigger.refresh(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    }, 0);
   };
   if (document.readyState === 'complete') init(); else addEventListener('load', init);
 })();
