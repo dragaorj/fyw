@@ -11,9 +11,9 @@
   var lang = function () { var l = (document.documentElement.lang || 'pt').slice(0, 2); return l === 'en' || l === 'es' ? l : 'pt'; };
   // tipos de cliente reais da Fyw, na ordem das bolinhas (Impacta Mais, SPFC, Latimpacto, Kyoto, Beta, Cimed, Pacto Global, Globalfy)
   var WORDS = {
-    pt: ['investe em impacto.', 'move torcidas.', 'reúne multidões.', 'leva sabor à mesa.', 'ensina profissões.', 'cuida da saúde.', 'cuida do planeta.', 'cuida da sua empresa.' /* OCULTO let-me-be: , 'empodera a beleza.' */],
-    en: ['invests in impact.', 'moves crowds of fans.', 'brings people together.', 'brings flavor to the table.', 'teaches careers.', 'takes care of health.', 'takes care of the planet.', 'takes care of your company.' /* OCULTO let-me-be: , 'empowers beauty.' */],
-    es: ['invierte en impacto.', 'mueve hinchadas.', 'reúne multitudes.', 'lleva sabor a la mesa.', 'enseña profesiones.', 'cuida la salud.', 'cuida el planeta.', 'cuida tu empresa.' /* OCULTO let-me-be: , 'empodera la belleza.' */]
+    pt: ['promove impacto.', 'move torcidas.', 'reúne multidões.', 'leva sabor à mesa.', 'ensina profissões.', 'cuida da saúde.', 'cuida do planeta.', 'cuida da sua empresa.' /* OCULTO let-me-be: , 'empodera a beleza.' */],
+    en: ['drive impact.', 'move fans.', 'bring people together.', 'bring flavor to life.', 'teach careers.', 'care for health.', 'care for the planet.', 'care for companies.' /* OCULTO let-me-be: , 'empowers beauty.' */],
+    es: ['promueve impacto.', 'mueve hinchadas.', 'reúne multitudes.', 'lleva sabor a la mesa.', 'enseña profesiones.', 'cuida la salud.', 'cuida el planeta.', 'cuida tu empresa.' /* OCULTO let-me-be: , 'empodera la belleza.' */]
   };
   var dotPoint = function (el) {
     var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null; while ((n = w.nextNode())) if (n.data.trim()) last = n;

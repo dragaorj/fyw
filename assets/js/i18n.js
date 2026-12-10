@@ -380,7 +380,7 @@ window.FIO_I18N = {
     'zi.r1': 'Sitios que venden', 'zi.r2': 'Marcas que perduran', 'zi.r3': 'Sistemas que escalan', 'zi.hint': 'Dibuja aquí',
     'pg.kyoto': "Marca, empaques y sitio para un arroz premium japonés. +35% en ventas después de la nueva marca.", 'pg.cimed': "Un sitio institucional a la altura del gigante amarillo de la salud brasileña, con productos, marcas y búsqueda.", 'pg.beta': "Design system completo y sitio nuevo, en desktop y móvil, para una escuela de Peritaje Judicial.", 'pg.lat': "El sitio de Impact Minds, que habla con 33 países en tres idiomas.", 'pg.spfc': "El sitio oficial del partido en que el São Paulo FC pone en la cancha causas que piden atención.", 'pg.im': "El sitio y la agenda del principal foro de economía de impacto de Brasil: 111 sesiones en 2 días.", 'pg.lumiere': "Proyecto de ejemplo: sitio para una clínica de odontología estética, con aire de estudio premium.", 'pg.pg': "El sitio del Pacto Global de la ONU – Red Brasil para la COP30, en Belém.", 'zs.go': "Ver el proyecto completo", 'zs.hint': "Desliza para hojear los proyectos",
     'zoom.outro': 'Ahora imagina tu marca aquí.',
-    'zs.for': 'Creamos para quienes',
+    'zs.for': 'Creamos para quien',
     'zb.big': 'Diseñando', 'zb.type': 'tu sitio, desde cero.', 'zb.logo': 'tu marca', 'zb.h': 'Tu negocio vendiendo 24h.', 'zb.end': 'Listo para vender.',
     'zs.scroll': "Sigue desplazándote para avanzar", 'faq.6.a': 'Cuéntanos tu idea por email o con el botón de abajo. Enviamos una propuesta en hasta 48 horas.', 'faq.6.cta': 'Hablemos',
     'cta.label': 'Contacto', 'cta.title': '¿Listo para un sitio que vende?', 'cta.btn': 'Hablemos',
