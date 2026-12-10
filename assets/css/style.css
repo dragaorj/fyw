@@ -944,7 +944,6 @@ body.veil-on .fab-top, body.veil-on .cookie { opacity: 0; pointer-events: none; 
    CTA do header só aparece após rolar
    ========================================================= */
 .nav-links, .nav .lang, .nav .theme-toggle, .nav .a11y-btn { display: none !important; }
-.nav .pp-lang { display: flex !important; } /* seletor visível nos projetos */
 .nav { display: flex !important; justify-content: space-between; }
 .nav-tools { gap: 8px; }
 .nav .btn.hide-sm { display: none !important; }
