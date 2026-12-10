@@ -55,7 +55,8 @@
       ATTRS.forEach(function (a) { var v = el.getAttribute(a); var t = v && tr(norm(v)); if (t) attrs.push({ el: el, a: a, pt: v, tr: t }); });
     });
   }
-  function getLang() { try { var s = localStorage.getItem('fio-lang'); if (s === 'en' || s === 'es' || s === 'pt') return s; } catch (e) {} var n = (navigator.language || 'pt').slice(0, 2); return n === 'pt' || n === 'es' ? n : 'en'; }
+  // ordem: ?lang na URL → escolha salva (fio-lang) → idioma do navegador → inglês
+  function getLang() { var q = ''; try { q = new URLSearchParams(location.search).get('lang') || ''; } catch (e) {} if (q === 'en' || q === 'es' || q === 'pt') return q; try { var s = localStorage.getItem('fio-lang'); if (s === 'en' || s === 'es' || s === 'pt') return s; } catch (e) {} var n = (navigator.language || 'pt').slice(0, 2); return n === 'pt' || n === 'es' ? n : 'en'; }
   var cur = 'pt';
   function apply(l) {
     if (!items) collect();
@@ -67,10 +68,12 @@
     if (md) { if (!md.__pt) md.__pt = md.content; var dv = tr(norm(md.__pt)); md.content = k < 0 || !dv ? md.__pt : dv[k]; }
     document.documentElement.lang = l === 'pt' ? 'pt-BR' : l;
     cur = l;
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
     dispatchEvent(new Event('resize'));
   }
   function sync() { var l = getLang(); if (l !== cur) apply(l); }
-  document.addEventListener('click', function (e) { if (e.target.closest('.lang button')) setTimeout(sync, 0); });
+  // clicar num idioma grava a escolha e tira ?lang da URL, senão o parâmetro voltaria a mandar
+  document.addEventListener('click', function (e) { var b = e.target.closest('.lang button'); if (!b) return; var l = b.getAttribute('data-lang'); if (l === 'en' || l === 'es' || l === 'pt') { try { localStorage.setItem('fio-lang', l); } catch (x) {} } try { var u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(null, '', u.pathname + u.search + u.hash); } } catch (x) {} setTimeout(sync, 0); });
   addEventListener('storage', function (e) { if (e.key === 'fio-lang') sync(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync); else sync();
 })();

@@ -43,16 +43,17 @@ module.exports = async (req, res) => {
   const dev = device(ua, +e.w || 0), ref = clean(e.ref, 200);
   let refHost = null; try { if (ref) refHost = new URL(ref).hostname.replace(/^www\./, ''); } catch (x) {}
   const num = (v, lo, hi) => { const n = +v; return isFinite(n) ? Math.max(lo, Math.min(hi, n)) : null; };
+  const whole = (v, lo, hi) => { const n = num(v, lo, hi); return n == null ? null : Math.round(n); }; // colunas int no banco
   const row = {
     t: e.t, p: clean(e.p, 120) || '/', sid, who: clean(e.vid, 24) || anon, first: !!e.first,
     country: clean(req.headers['x-vercel-ip-country'], 4), city, region: clean(req.headers['x-vercel-ip-country-region'], 10),
-    dev: dev.kind, br: dev.br, lang: clean(e.l, 4), w: num(e.w, 0, 10000)
+    dev: dev.kind, br: dev.br, lang: clean(e.l, 4), w: whole(e.w, 0, 10000)
   };
-  if (e.t === 'pv') Object.assign(row, { title: clean(e.title, 90), ref, ref_host: refHost, src: source(ref, clean(e.source, 40)), campaign: clean(e.campaign, 60), scr: clean(e.scr, 20), vh: num(e.vh, 0, 10000), dpr: num(e.dpr, 0, 10) });
-  if (e.t === 'perf') Object.assign(row, { load: num(e.load, 0, 120000), ttfb: num(e.ttfb, 0, 120000), lcp: num(e.lcp, 0, 120000) });
+  if (e.t === 'pv') Object.assign(row, { title: clean(e.title, 90), ref, ref_host: refHost, src: source(ref, clean(e.source, 40)), campaign: clean(e.campaign, 60), scr: clean(e.scr, 20), vh: whole(e.vh, 0, 10000), dpr: num(e.dpr, 0, 10) });
+  if (e.t === 'perf') Object.assign(row, { load: whole(e.load, 0, 120000), ttfb: whole(e.ttfb, 0, 120000), lcp: whole(e.lcp, 0, 120000) });
   if (e.t === 'err' || e.t === 'goal') Object.assign(row, { txt: clean(e.txt, 120), href: clean(e.href, 120) });
-  if (e.t === 'click') Object.assign(row, { x: num(e.x, 0, 100), y: num(e.y, 0, 1e6), h: num(e.h, 0, 1e6), txt: clean(e.txt, 60), href: clean(e.href, 120) });
-  if (e.t === 'leave') Object.assign(row, { dur: num(e.dur, 0, 3600), depth: num(e.depth, 0, 100) });
+  if (e.t === 'click') Object.assign(row, { x: num(e.x, 0, 100), y: whole(e.y, 0, 1e6), h: whole(e.h, 0, 1e6), txt: clean(e.txt, 60), href: clean(e.href, 120) });
+  if (e.t === 'leave') Object.assign(row, { dur: whole(e.dur, 0, 3600), depth: whole(e.depth, 0, 100) });
   try {
     await insert([row]);
     if (Math.random() < .002) rpc('fa_cleanup').catch(() => {}); // de vez em quando apaga o que passou de 180 dias

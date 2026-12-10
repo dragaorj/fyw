@@ -10,17 +10,17 @@
   var SEL = 'a.btn[href$="#contact"], a.lw-cta, a.zoom-cta, [data-form-link], a.btn[href^="mailto:fyw"], [data-open-form]';
 
   var T = {
-    pt: { kicker: 'Vamos conversar', title: 'Conte sobre o seu projeto', sub: 'Entramos em contato em até 48 horas.',
+    pt: { kicker: 'Vamos conversar', alt: 'Prefere e-mail? Escreva para ', title: 'Conte sobre o seu projeto', sub: 'Entramos em contato em até 48 horas.',
       name: 'Nome', phone: 'WhatsApp', email: 'E-mail', need: 'Do que você precisa?', msg: 'Mensagem', msgPh: 'Conte mais sobre o seu projeto.',
       svc: ['Branding', 'UI/UX & Web', 'Apps & Sistemas', 'Design System', 'Outro'], send: 'Enviar', sending: 'Enviando…',
       okT: 'Recebemos sua mensagem!', okP: 'Obrigado pelo contato. Em até 48 horas você recebe a nossa resposta.', okB: 'Fechar',
       err: 'Não deu para enviar agora. Tente de novo ou escreva para ', req: 'Preencha nome, e-mail e mensagem.', close: 'Fechar', badEmail: 'Confira o e-mail.', badName: 'Digite seu nome e sobrenome.', badPhone: 'Digite um WhatsApp válido com DDD.', badMsg: 'Conte um pouco mais na mensagem (mínimo 15 caracteres).' },
-    en: { kicker: "Let's talk", title: 'Tell us about your project', sub: 'We will get in touch within 48 hours.',
+    en: { kicker: "Let's talk", alt: 'Prefer e-mail? Write to ', title: 'Tell us about your project', sub: 'We will get in touch within 48 hours.',
       name: 'Name', phone: 'Phone', email: 'E-mail', need: 'What do you need?', msg: 'Message', msgPh: 'Tell us more about your project.',
       svc: ['Branding', 'UI/UX & Web', 'Apps & Systems', 'Design System', 'Other'], send: 'Send', sending: 'Sending…',
       okT: 'Message received!', okP: 'Thanks for reaching out. You will hear from us within 48 hours.', okB: 'Close',
       err: 'Could not send right now. Try again or write to ', req: 'Please fill in name, e-mail and message.', close: 'Close', badEmail: 'Please check the e-mail.', badName: 'Please enter your first and last name.', badPhone: 'Please enter a valid phone number.', badMsg: 'Tell us a bit more in the message (at least 15 characters).' },
-    es: { kicker: 'Hablemos', title: 'Cuéntanos sobre tu proyecto', sub: 'Te contactamos en hasta 48 horas.',
+    es: { kicker: 'Hablemos', alt: '¿Prefieres e-mail? Escribe a ', title: 'Cuéntanos sobre tu proyecto', sub: 'Te contactamos en hasta 48 horas.',
       name: 'Nombre', phone: 'WhatsApp', email: 'E-mail', need: '¿Qué necesitas?', msg: 'Mensaje', msgPh: 'Cuéntanos más sobre tu proyecto.',
       svc: ['Branding', 'UI/UX y Web', 'Apps y Sistemas', 'Design System', 'Otro'], send: 'Enviar', sending: 'Enviando…',
       okT: '¡Recibimos tu mensaje!', okP: 'Gracias por escribir. En hasta 48 horas recibirás nuestra respuesta.', okB: 'Cerrar',
@@ -90,6 +90,7 @@
     '.lf-send .lf-chk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}' +
     '@keyframes lfSpin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.lf-bar::before,.lf-send .btn-arrow::before{animation:none!important}}' +
     '.lf-msg{font-size:.85rem;margin-top:12px;min-height:1.2em;color:#C2373C}' +
+    '.lf-alt{font-size:.82rem;opacity:.7;margin:14px 0 0;text-align:center}.lf-alt a{color:inherit;text-decoration:underline}' +
     '.lf-ok{display:none;text-align:center;padding:30px 4px 6px}.lf.is-sent .lf-ok{display:block}.lf.is-sent form,.lf.is-sent .lf-head{display:none}' +
     '.lf-ok b{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:var(--lf-acc,#FF6A2B);color:#fff;box-shadow:0 14px 30px -10px var(--lf-acc,#FF6A2B)}' +
     '.lf-ok b svg{width:28px;height:28px}.lf-ok h2{margin:0 0 8px}.lf-ok p{opacity:.75;margin:0 auto 26px;max-width:32ch}' +
@@ -133,6 +134,7 @@
           '<div class="lf-f"><label for="lf-m">' + t.msg + '</label><textarea id="lf-m" name="mensagem" placeholder="' + t.msgPh + '" maxlength="2000"></textarea></div>' +
           '<button class="btn btn-ink lf-send" type=\"submit\"><span class="btn-roll"><span>' + t.send + '</span><span aria-hidden="true">' + t.send + '</span></span><i class="btn-arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></i></button>' +
           '<p class="lf-msg" role="alert"></p>' +
+          '<p class="lf-alt">' + t.alt + '<a href="mailto:' + TO + '">' + TO + '</a></p>' +
         '</form>' +
         '<div class="lf-ok" role="status"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b><h2>' + t.okT + '</h2><p>' + t.okP + '</p><button type="button" class="btn btn-ink lf-send" data-lf-close><span class="btn-roll"><span>' + t.okB + '</span><span aria-hidden="true">' + t.okB + '</span></span><i class="btn-arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></i></button></div>' +
       '</div>';
