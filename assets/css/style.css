@@ -6561,3 +6561,9 @@ html.bf-on { --bfh: 48px; }
 /* escondida no topo (desce para fora da tela) e sobe quando a pessoa rola */
 .bf-strip.is-fixed { transition: transform .45s cubic-bezier(.2,.8,.2,1); }
 .bf-strip.is-fixed.is-away { transform: translateY(110%); }
+
+/* Parede "Marcas que confiam": 9 marcas + chamada = 2 linhas de 5, simétrica */
+@media (min-width: 900px) { .logo-wall { grid-template-columns: repeat(5, 1fr); } }
+/* Bolinhas de "Criamos para quem…": Impacta Mais e Mansão Maromba */
+html body .zoom-stack .zs-o:has(.zs-lg-impacta-mais) { --oc: #F7621E; }
+html body .zoom-stack .zs-o:has(.zs-lg-super-mansao-maromba) { --oc: #F705BC; }

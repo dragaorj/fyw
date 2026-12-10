@@ -9,11 +9,11 @@
   var stage = sec.querySelector('.zs-stage'), title = sec.querySelector('.zoom-intro-title:not(.zs-outro)'), outro = sec.querySelector('.zs-outro'), fill = sec.querySelector('.zi-fill');
   var cosmos = sec.querySelector('.zs-cosmos'), orbs = [].slice.call(sec.querySelectorAll('.zs-o')), word = sec.querySelector('.zs-say-w');
   var lang = function () { var l = (document.documentElement.lang || 'pt').slice(0, 2); return l === 'en' || l === 'es' ? l : 'pt'; };
-  // tipos de cliente reais da Fyw (Lumière, SPFC, Latimpacto/Impacta, Kyoto, Beta, Cimed, Pacto Global)
+  // tipos de cliente reais da Fyw, na ordem das bolinhas (Impacta Mais, SPFC, Latimpacto, Kyoto, Beta, Cimed, Pacto Global, Globalfy, Mansão Maromba)
   var WORDS = {
-    pt: ['cuida de sorrisos.', 'move torcidas.', 'reúne multidões.', 'leva sabor à mesa.', 'ensina profissões.', 'cuida da saúde.', 'cuida do planeta.', 'cuida da sua empresa.', /* OCULTO let-me-be: 'empodera a beleza.', */ 'leva comida até você.'],
-    en: ['cares for smiles.', 'moves crowds of fans.', 'brings people together.', 'brings flavor to the table.', 'teaches careers.', 'takes care of health.', 'takes care of the planet.', 'takes care of your company.', /* OCULTO let-me-be: 'empowers beauty.', */ 'brings food to your door.'],
-    es: ['cuida sonrisas.', 'mueve hinchadas.', 'reúne multitudes.', 'lleva sabor a la mesa.', 'enseña profesiones.', 'cuida la salud.', 'cuida el planeta.', 'cuida tu empresa.', /* OCULTO let-me-be: 'empodera la belleza.', */ 'lleva comida hasta ti.']
+    pt: ['investe em impacto.', 'move torcidas.', 'reúne multidões.', 'leva sabor à mesa.', 'ensina profissões.', 'cuida da saúde.', 'cuida do planeta.', 'cuida da sua empresa.', /* OCULTO let-me-be: 'empodera a beleza.', */ 'vive para treinar.'],
+    en: ['invests in impact.', 'moves crowds of fans.', 'brings people together.', 'brings flavor to the table.', 'teaches careers.', 'takes care of health.', 'takes care of the planet.', 'takes care of your company.', /* OCULTO let-me-be: 'empowers beauty.', */ 'lives to train.'],
+    es: ['invierte en impacto.', 'mueve hinchadas.', 'reúne multitudes.', 'lleva sabor a la mesa.', 'enseña profesiones.', 'cuida la salud.', 'cuida el planeta.', 'cuida tu empresa.', /* OCULTO let-me-be: 'empodera la belleza.', */ 'vive para entrenar.']
   };
   var dotPoint = function (el) {
     var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null; while ((n = w.nextNode())) if (n.data.trim()) last = n;
@@ -32,7 +32,7 @@
   // giro contínuo e uniforme: as bolinhas não param na frente, só passam (a logo vai aparecendo conforme chegam)
   var autoPos = function (x) { return x; };
   // logo branca de cada cliente na frente da foto (copiada do mural de clientes), sobre uma película escura
-  var LOGOS = ['lumiere', 'jogo-pela-integridade', 'latimpacto', 'kyoto', 'beta-online', 'cimed', 'pacto-global', 'globalfy', /* OCULTO let-me-be: 'let-me-be', */ 'ifood'];
+  var LOGOS = ['impacta-mais', 'jogo-pela-integridade', 'latimpacto', 'kyoto', 'beta-online', 'cimed', 'pacto-global', 'globalfy', /* OCULTO let-me-be: 'let-me-be', */ 'super-mansao-maromba'];
   // cópia da logo com ids únicos (máscaras/gradientes), senão a logo original e a cópia brigam
   var cloneMark = function (a, suf) {
     var c = a.cloneNode(true); c.removeAttribute('role'); c.setAttribute('aria-hidden', 'true');
