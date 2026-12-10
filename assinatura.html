@@ -51,6 +51,15 @@ ol.nota { padding-left: 18px; display: grid; gap: 6px; }
   </section>
 
   <section class="box">
+    <h2>Assinatura geral da Fyw em inglês</h2>
+    <p class="nota">Mesma assinatura, em inglês, para e-mails com clientes de fora.</p>
+    <div class="palco" id="geralEn"></div>
+    <div class="acoes"><button class="btn acc" id="copiaGeralEn">Copiar assinatura com link</button><button class="btn" data-copia="geralEnUrl">Copiar link da imagem</button></div>
+    <div class="url" id="geralEnUrl"></div>
+    <p class="ok" id="okGeralEn"></p>
+  </section>
+
+  <section class="box">
     <h2>Prévia animada (SVG)</h2>
     <div class="palco"><a href="https://fyw.com.br" target="_blank" rel="noopener"><img id="svgPrev" alt="Assinatura Fyw" width="400" height="116"></a></div>
     <div class="url" id="svgUrl"></div>
@@ -89,16 +98,20 @@ ol.nota { padding-left: 18px; display: grid; gap: 6px; }
   $('estPrev').src = est; $('estUrl').textContent = est; $('estAbrir').href = est;
   const html = '<a href="https://fyw.com.br" target="_blank"><img src="' + png + '" alt="Fyw · fyw.com.br" width="400" height="117" style="display:block;border:0;width:400px;height:117px"></a>';
   $('gmail').innerHTML = html;
-  // assinatura geral, sem nome
-  const geral = base + '/assets/assinatura/assinatura-fyw-geral.png?v=1';
-  const htmlGeral = '<a href="https://fyw.com.br" target="_blank"><img src="' + geral + '" alt="Fyw · fyw.com.br" width="400" height="130" style="display:block;border:0;width:400px;height:130px"></a>';
-  $('geral').innerHTML = htmlGeral; $('geralUrl').textContent = geral;
-  const okG = t => { $('okGeral').textContent = t; setTimeout(() => { $('okGeral').textContent = ''; }, 2500); };
-  $('copiaGeral').onclick = async () => {
-    try { await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([htmlGeral], { type: 'text/html' }), 'text/plain': new Blob(['https://fyw.com.br'], { type: 'text/plain' }) })]); okG('Assinatura copiada. Agora cole no Gmail.'); }
-    catch (e) { const s = getSelection(), r = document.createRange(); r.selectNode($('geral')); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges(); okG('Assinatura copiada. Agora cole no Gmail.'); }
+  // assinatura geral, sem nome (português e inglês), 340 px de largura no e-mail
+  const geralBloco = (img, palco, url, botao, aviso) => {
+    const src = base + '/assets/assinatura/' + img + '?v=2';
+    const h = '<a href="https://fyw.com.br" target="_blank"><img src="' + src + '" alt="Fyw · fyw.com.br" width="340" height="111" style="display:block;border:0;width:340px;height:111px"></a>';
+    $(palco).innerHTML = h; $(url).textContent = src;
+    const av = t => { $(aviso).textContent = t; setTimeout(() => { $(aviso).textContent = ''; }, 2500); };
+    $(botao).onclick = async () => {
+      try { await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([h], { type: 'text/html' }), 'text/plain': new Blob(['https://fyw.com.br'], { type: 'text/plain' }) })]); av('Assinatura copiada. Agora cole no Gmail.'); }
+      catch (e) { const s = getSelection(), r = document.createRange(); r.selectNode($(palco)); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges(); av('Assinatura copiada. Agora cole no Gmail.'); }
+    };
   };
-  document.querySelectorAll('[data-copia]').forEach(b => b.onclick = async () => { await navigator.clipboard.writeText($(b.dataset.copia).textContent); b.closest('section').querySelector('#okGeral') ? okG('Link copiado.') : ok('Link copiado.'); });
+  geralBloco('assinatura-fyw-geral.png', 'geral', 'geralUrl', 'copiaGeral', 'okGeral');
+  geralBloco('assinatura-fyw-geral-en.png', 'geralEn', 'geralEnUrl', 'copiaGeralEn', 'okGeralEn');
+  document.querySelectorAll('[data-copia]').forEach(b => b.onclick = async () => { await navigator.clipboard.writeText($(b.dataset.copia).textContent); const o = b.closest('section').querySelector('.ok'); if (o) { o.textContent = 'Link copiado.'; setTimeout(() => { o.textContent = ''; }, 2500); } });
   $('copiaGmail').onclick = async () => {
     try { await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob(['https://fyw.com.br'], { type: 'text/plain' }) })]); ok('Assinatura copiada. Agora cole no Gmail.'); }
     catch (e) { const s = getSelection(), r = document.createRange(); r.selectNode($('gmail')); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges(); ok('Assinatura copiada. Agora cole no Gmail.'); }
